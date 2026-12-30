@@ -1,0 +1,8 @@
+{
+  "appId": "com.adulelabs.kickoff",
+  "appName": "Kickoff",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}

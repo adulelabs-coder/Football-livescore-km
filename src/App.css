@@ -1,0 +1,347 @@
+.app-shell {
+  min-height: 100vh;
+  max-width: 1180px;
+  margin: 0 auto;
+  background: #f7f9fc;
+  padding-bottom: 84px;
+  box-shadow: 0 0 40px rgba(27, 39, 71, 0.08);
+}
+
+.topbar {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background: #fff;
+  border-bottom: 1px solid #e8edf5;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: #fff;
+  font-weight: 900;
+  background: linear-gradient(135deg, #1e40af, #2563eb);
+  transform: rotate(-4deg);
+}
+
+.brand strong,
+.brand span {
+  display: block;
+}
+
+.brand strong {
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+
+.brand span {
+  margin-top: 1px;
+  color: #8a94a6;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e5eaf2;
+  border-radius: 50%;
+  color: #556176;
+  background: #fff;
+}
+
+.icon-button svg {
+  width: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: 34px 32px 22px;
+}
+
+.eyebrow {
+  color: #5d70e8;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.hero h1 {
+  margin: 5px 0 0;
+  font-size: clamp(28px, 5vw, 40px);
+  letter-spacing: -1.5px;
+}
+
+.favorite-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid #e2e7f0;
+  border-radius: 10px;
+  color: #657187;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.favorite-toggle svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.favorite-toggle.active {
+  color: #fff;
+  border-color: #4663d9;
+  background: #4663d9;
+}
+
+.favorite-toggle.active svg {
+  fill: currentColor;
+}
+
+.league-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 32px 18px;
+  scrollbar-width: none;
+}
+
+.league-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.league-tabs button {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 15px;
+  color: #6b7588;
+  background: #edf1f7;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.league-tabs button.active {
+  color: #fff;
+  background: #4663d9;
+  box-shadow: 0 7px 18px rgba(70, 99, 217, 0.22);
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 32px;
+}
+
+.match-card {
+  min-height: 128px;
+  padding: 16px 18px;
+  border: 1px solid #edf0f5;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(36, 48, 77, 0.055);
+}
+
+.match-meta {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.status {
+  color: #8c96a8;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+}
+
+.status-live {
+  color: #ef4444;
+}
+
+.status-live::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  display: inline-block;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 3px #fee2e2;
+  vertical-align: 1px;
+}
+
+.minute {
+  color: #ef4444;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.teams {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.team > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-away {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.team-badge {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--team-color);
+  border: 2px solid var(--team-color);
+  background: #fff;
+  font-size: 8px;
+  font-weight: 950;
+  letter-spacing: -0.2px;
+}
+
+.score {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+  color: #1b2437;
+  font-size: 22px;
+}
+
+.score i {
+  color: #a6afbd;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.scheduled-time {
+  color: #4663d9;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.bottom-nav {
+  position: fixed;
+  z-index: 20;
+  bottom: 0;
+  left: 50%;
+  width: min(1180px, 100%);
+  height: 72px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  transform: translateX(-50%);
+  border-top: 1px solid #edf0f5;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.bottom-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  color: #9aa3b2;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.bottom-nav button svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bottom-nav button.active {
+  color: #4663d9;
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    height: 68px;
+    padding: 0 18px;
+  }
+
+  .hero {
+    align-items: center;
+    padding: 24px 18px 16px;
+  }
+
+  .favorite-toggle {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+  }
+
+  .league-tabs {
+    padding: 0 18px 14px;
+  }
+
+  .scoreboard {
+    grid-template-columns: 1fr;
+    padding: 0 18px;
+  }
+
+  .match-card {
+    min-height: 118px;
+  }
+}
