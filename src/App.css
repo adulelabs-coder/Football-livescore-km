@@ -507,6 +507,131 @@
   font-weight: 800;
 }
 
+.guides-content {
+  display: grid;
+  gap: 16px;
+  margin: 0 32px 24px;
+}
+
+.guides-intro,
+.guide-card,
+.official-sources {
+  border: 1px solid #edf0f5;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(36, 48, 77, 0.055);
+}
+
+.guides-intro {
+  padding: 22px;
+}
+
+.guides-intro h2 {
+  margin: 6px 0;
+  color: #172033;
+  font-size: 24px;
+  letter-spacing: -0.7px;
+}
+
+.guides-intro > p,
+.official-sources > p {
+  max-width: 680px;
+  margin: 0;
+  color: #778297;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.guide-card {
+  padding: 20px;
+}
+
+.guide-number {
+  color: #5d70e8;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.guide-card h3 {
+  margin: 8px 0;
+  color: #172033;
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+
+.guide-intro,
+.guide-sections p {
+  color: #778297;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.guide-intro {
+  margin: 0;
+}
+
+.guide-sections {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.guide-sections h4 {
+  margin: 0 0 3px;
+  color: #354158;
+  font-size: 12px;
+}
+
+.guide-sections p {
+  margin: 0;
+}
+
+.official-sources {
+  padding: 20px 22px;
+}
+
+.official-sources h3 {
+  margin: 0 0 6px;
+  color: #172033;
+  font-size: 16px;
+}
+
+.source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.source-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #e5eaf2;
+  border-radius: 999px;
+  padding: 8px 11px;
+  color: #4663d9;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.source-links a:hover {
+  background: #f3f6ff;
+}
+
+.source-links a span {
+  font-size: 12px;
+}
+
 .data-disclaimer {
   margin: 22px 32px 18px;
   color: #929bad;
@@ -595,7 +720,21 @@
     padding: 16px 12px;
   }
 
+  .guides-content {
+    margin: 0 18px 20px;
+  }
+
+  .guides-intro,
+  .guide-card,
+  .official-sources {
+    padding: 16px;
+  }
+
   .group-tables {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-grid {
     grid-template-columns: 1fr;
   }
 

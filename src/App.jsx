@@ -15,6 +15,44 @@ const matches = [
 const leagues = ['All', 'Premier League', 'La Liga', 'Champions League', 'Serie A', 'Bundesliga']
 const todayLabel = new Intl.DateTimeFormat('en', { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date())
 
+const footballGuides = [
+  {
+    title: 'How football league points work',
+    intro: 'League tables turn a season of separate matches into one running comparison between clubs.',
+    sections: [
+      ['Points first', 'Most leagues award three points for a win, one for a draw, and none for a defeat. The club with the most points finishes higher.'],
+      ['When clubs are level', 'Competitions use tie-break rules to separate clubs on the same points. Goal difference is common, while some competitions compare head-to-head results first. Always check that competition’s rules for the exact order.'],
+      ['Why position matters', 'Final places can decide qualification for continental competitions or relegation. The number of places available and the rules can change by season.'],
+    ],
+  },
+  {
+    title: 'What the table numbers tell you',
+    intro: 'A position and points total are a quick summary, but they do not tell the whole story of a team’s season.',
+    sections: [
+      ['Points and games played', 'Points measure results; games played shows how many chances each club has had. A club with fewer matches may move after its postponed fixtures are completed.'],
+      ['Goal difference', 'Goal difference is goals scored minus goals conceded. It can be a tie-breaker, but it is not used in the same order in every competition.'],
+      ['Read this app’s tables carefully', 'The tables here show position, club, and points only. They are final 2023/24 snapshots, not a live standings feed. Check an official competition source for current positions and full match statistics.'],
+    ],
+  },
+  {
+    title: 'How Champions League groups worked in 2023/24',
+    intro: 'The 2023/24 competition used eight groups of four clubs, with each club playing the other three home and away.',
+    sections: [
+      ['Progression from a group', 'The top two clubs in each group advanced to the round of 16. Third-place clubs moved to the Europa League knockout play-offs, while fourth-place clubs left European competition for that season.'],
+      ['Tied on points', 'A group’s final order is decided by the competition’s published tie-break rules. Points from matches between the tied clubs are considered before later criteria.'],
+      ['A historical snapshot', 'The group tables in this app show the final 2023/24 points totals. The Champions League format has since changed, so these groups should not be treated as a current-season table.'],
+    ],
+  },
+]
+
+const officialStandings = [
+  ['Premier League', 'https://www.premierleague.com/tables/premier-league'],
+  ['La Liga', 'https://www.laliga.com/en-GB/laliga-easports/standing'],
+  ['Serie A', 'https://www.legaseriea.it/en/serie-a/standings'],
+  ['Bundesliga', 'https://www.bundesliga.com/en/bundesliga/table'],
+  ['UEFA competitions', 'https://www.uefa.com/uefachampionsleague/standings/'],
+]
+
 const leagueTables = {
   'Premier League': [
     ['Manchester City', 91], ['Arsenal', 89], ['Liverpool', 82], ['Aston Villa', 68],
@@ -179,6 +217,44 @@ function EmptyState({ title, message, action, onAction }) {
   )
 }
 
+function FootballGuides() {
+  return (
+    <section className="guides-content">
+      <div className="guides-intro">
+        <span className="eyebrow">The basics, clearly explained</span>
+        <h2>Football guides</h2>
+        <p>Learn how league points, table positions, and European group stages work. These short explainers are written for this app.</p>
+      </div>
+      <div className="guide-grid">
+        {footballGuides.map((guide, index) => (
+          <article className="guide-card" key={guide.title}>
+            <span className="guide-number">GUIDE {String(index + 1).padStart(2, '0')}</span>
+            <h3>{guide.title}</h3>
+            <p className="guide-intro">{guide.intro}</p>
+            <div className="guide-sections">
+              {guide.sections.map(([heading, text]) => (
+                <section key={heading}>
+                  <h4>{heading}</h4>
+                  <p>{text}</p>
+                </section>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+      <aside className="official-sources">
+        <h3>Where to check current standings</h3>
+        <p>Our standings are historical examples. Use competition organizers for current tables, regulations, and fixtures.</p>
+        <div className="source-links">
+          {officialStandings.map(([name, url]) => (
+            <a href={url} key={name} rel="noreferrer" target="_blank">{name}<span aria-hidden="true">↗</span></a>
+          ))}
+        </div>
+      </aside>
+    </section>
+  )
+}
+
 function App() {
   const [activeView, setActiveView] = useState('matches')
   const [activeLeague, setActiveLeague] = useState('All')
@@ -250,7 +326,7 @@ function App() {
     matches: 'Match Centre',
     leagues: 'League Table',
     favorites: 'Your Favorites',
-    news: 'Football News',
+    guides: 'Football Guides',
   }
 
   return (
@@ -304,9 +380,7 @@ function App() {
           : <EmptyState title="No favorite matches yet" message="Tap the star on a match to save it here." action="Browse matches" onAction={() => setActiveView('matches')} />
       )}
 
-      {activeView === 'news' && (
-        <EmptyState title="News feed coming soon" message="A football news feed is not connected yet. Match scores and standings here are sample data." />
-      )}
+      {activeView === 'guides' && <FootballGuides />}
 
       {adError && <p className="ad-error" role="status">{adError}</p>}
       <p className="data-disclaimer">Scores and fixtures are examples, not live match data.</p>
@@ -324,9 +398,9 @@ function App() {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z" /></svg>
           Favorites
         </button>
-        <button className={activeView === 'news' ? 'active' : ''} type="button" aria-label="News" aria-current={activeView === 'news' ? 'page' : undefined} onClick={() => setActiveView('news')}>
+        <button className={activeView === 'guides' ? 'active' : ''} type="button" aria-label="Guides" aria-current={activeView === 'guides' ? 'page' : undefined} onClick={() => setActiveView('guides')}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h5" /></svg>
-          News
+          Guides
         </button>
       </nav>
     </main>
