@@ -1,6 +1,8 @@
 # Kickoff
 
-A responsive football live-score web app that can also be packaged as an Android APK with Capacitor.
+A responsive football scores interface that can also be packaged as an Android APK with Capacitor. The current fixtures and scores are demo data; the Premier League table shows the 2023/24 final standings. No live scores, current-season standings, or news API is connected.
+
+The app includes league match filters, a Premier League standings view, and session-only favorite matches. Use the bottom navigation to switch between Matches, Leagues, Favorites, and News.
 
 ## Development
 

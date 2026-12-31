@@ -54,6 +54,17 @@
   letter-spacing: 0.8px;
 }
 
+.demo-badge,
+.season-badge {
+  border-radius: 999px;
+  padding: 7px 10px;
+  color: #8a5a00;
+  background: #fff5d9;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
 .icon-button {
   width: 42px;
   height: 42px;
@@ -180,6 +191,34 @@
   margin-bottom: 12px;
 }
 
+.match-favorite {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  margin: -4px -6px -4px auto;
+  border: 0;
+  border-radius: 50%;
+  color: #aab2c0;
+  background: transparent;
+}
+
+.match-favorite svg {
+  width: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.match-favorite.active {
+  color: #e4a500;
+}
+
+.match-favorite.active svg {
+  fill: currentColor;
+}
+
 .status {
   color: #8c96a8;
   font-size: 11px;
@@ -272,6 +311,176 @@
   font-weight: 900;
 }
 
+.match-league {
+  margin-top: 12px;
+  color: #929bad;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.standings-panel {
+  margin: 0 32px 24px;
+  padding: 22px;
+  border: 1px solid #edf0f5;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(36, 48, 77, 0.055);
+}
+
+.standings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.standings-heading h2 {
+  margin: 5px 0 0;
+  color: #172033;
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+
+.season-badge {
+  flex: 0 0 auto;
+  color: #657187;
+  background: #edf1f7;
+}
+
+.table-note {
+  margin: 14px 0;
+  color: #778297;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid #edf0f5;
+  border-radius: 10px;
+}
+
+.standings-table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: center;
+}
+
+.standings-table thead {
+  color: #778297;
+  background: #f7f9fc;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.standings-table th,
+.standings-table td {
+  height: 38px;
+  padding: 0 9px;
+  border-bottom: 1px solid #edf0f5;
+  white-space: nowrap;
+}
+
+.standings-table thead th {
+  font-weight: 850;
+}
+
+.standings-table tbody tr:last-child th,
+.standings-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.standings-table tbody tr:nth-child(even) {
+  background: #fbfcfe;
+}
+
+.standings-table .club-column {
+  text-align: left;
+}
+
+.standings-table tbody th {
+  color: #273248;
+  font-weight: 750;
+}
+
+.standings-table .qualification-row td:first-child {
+  color: #2563eb;
+  font-weight: 900;
+}
+
+.points-cell {
+  color: #172033;
+  font-weight: 900;
+}
+
+.standings-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  color: #778297;
+  font-size: 11px;
+}
+
+.standings-legend span {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: #2563eb;
+}
+
+.empty-state {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 32px;
+  padding: 32px;
+  border: 1px solid #edf0f5;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 34px;
+}
+
+.empty-state h2 {
+  margin: 12px 0 6px;
+  font-size: 20px;
+}
+
+.empty-state p {
+  max-width: 360px;
+  margin: 0;
+  color: #778297;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.primary-button {
+  margin-top: 18px;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: #4663d9;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.data-disclaimer {
+  margin: 22px 32px 18px;
+  color: #929bad;
+  font-size: 11px;
+  text-align: center;
+}
+
 .bottom-nav {
   position: fixed;
   z-index: 20;
@@ -339,6 +548,21 @@
   .scoreboard {
     grid-template-columns: 1fr;
     padding: 0 18px;
+  }
+
+  .standings-panel {
+    margin: 0 18px 20px;
+    padding: 16px 12px;
+  }
+
+  .empty-state {
+    min-height: 220px;
+    margin: 0 18px;
+    padding: 24px 18px;
+  }
+
+  .data-disclaimer {
+    margin: 20px 18px 18px;
   }
 
   .match-card {
