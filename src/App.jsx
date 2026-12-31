@@ -1,4 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { AdMob, AdmobConsentStatus, BannerAdPluginEvents, BannerAdPosition, BannerAdSize } from '@capacitor-community/admob'
+import { Capacitor } from '@capacitor/core'
 import './App.css'
 
 const matches = [
@@ -13,28 +15,50 @@ const matches = [
 const leagues = ['All', 'Premier League', 'La Liga', 'Champions League', 'Serie A', 'Bundesliga']
 const todayLabel = new Intl.DateTimeFormat('en', { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date())
 
-const premierLeagueTable = [
-  ['Manchester City', 38, 28, 7, 3, 62, 91],
-  ['Arsenal', 38, 28, 5, 5, 62, 89],
-  ['Liverpool', 38, 24, 10, 4, 45, 82],
-  ['Aston Villa', 38, 20, 8, 10, 15, 68],
-  ['Tottenham Hotspur', 38, 20, 6, 12, 13, 66],
-  ['Chelsea', 38, 18, 9, 11, 14, 63],
-  ['Newcastle United', 38, 18, 6, 14, 23, 60],
-  ['Manchester United', 38, 18, 6, 14, -1, 60],
-  ['West Ham United', 38, 14, 10, 14, -14, 52],
-  ['Crystal Palace', 38, 13, 10, 15, -1, 49],
-  ['Brighton & Hove Albion', 38, 12, 12, 14, -7, 48],
-  ['Bournemouth', 38, 13, 9, 16, -13, 48],
-  ['Fulham', 38, 13, 8, 17, -6, 47],
-  ['Wolverhampton Wanderers', 38, 13, 7, 18, -15, 46],
-  ['Everton', 38, 13, 9, 16, -11, 40],
-  ['Brentford', 38, 10, 9, 19, -9, 39],
-  ['Nottingham Forest', 38, 9, 9, 20, -18, 32],
-  ['Luton Town', 38, 6, 8, 24, -33, 26],
-  ['Burnley', 38, 5, 9, 24, -37, 24],
-  ['Sheffield United', 38, 3, 7, 28, -69, 16],
-]
+const leagueTables = {
+  'Premier League': [
+    ['Manchester City', 91], ['Arsenal', 89], ['Liverpool', 82], ['Aston Villa', 68],
+    ['Tottenham Hotspur', 66], ['Chelsea', 63], ['Newcastle United', 60], ['Manchester United', 60],
+    ['West Ham United', 52], ['Crystal Palace', 49], ['Brighton & Hove Albion', 48], ['Bournemouth', 48],
+    ['Fulham', 47], ['Wolverhampton Wanderers', 46], ['Everton', 40], ['Brentford', 39],
+    ['Nottingham Forest', 32], ['Luton Town', 26], ['Burnley', 24], ['Sheffield United', 16],
+  ],
+  'La Liga': [
+    ['Real Madrid', 95], ['Barcelona', 85], ['Girona', 81], ['Atlético Madrid', 76],
+    ['Athletic Club', 68], ['Real Sociedad', 60], ['Real Betis', 57], ['Villarreal', 53],
+    ['Valencia', 49], ['Alavés', 46], ['Osasuna', 45], ['Getafe', 43],
+    ['Celta Vigo', 41], ['Sevilla', 41], ['Mallorca', 40], ['Las Palmas', 40],
+    ['Rayo Vallecano', 38], ['Cádiz', 33], ['Granada', 21], ['Almería', 21],
+  ],
+  'Serie A': [
+    ['Inter', 94], ['AC Milan', 75], ['Juventus', 71], ['Atalanta', 69],
+    ['Bologna', 68], ['Roma', 63], ['Lazio', 61], ['Fiorentina', 60],
+    ['Torino', 53], ['Napoli', 53], ['Genoa', 49], ['Monza', 45],
+    ['Hellas Verona', 38], ['Lecce', 38], ['Udinese', 37], ['Cagliari', 36],
+    ['Empoli', 36], ['Frosinone', 35], ['Sassuolo', 30], ['Salernitana', 17],
+  ],
+  Bundesliga: [
+    ['Bayer Leverkusen', 90], ['VfB Stuttgart', 73], ['Bayern Munich', 72], ['RB Leipzig', 65],
+    ['Borussia Dortmund', 63], ['Eintracht Frankfurt', 47], ['1899 Hoffenheim', 46], ['1. FC Heidenheim', 42],
+    ['Werder Bremen', 42], ['SC Freiburg', 42], ['FC Augsburg', 39], ['VfL Wolfsburg', 37],
+    ['Mainz 05', 35], ['Borussia Mönchengladbach', 34], ['Union Berlin', 33], ['VfL Bochum', 33],
+    ['1. FC Köln', 27], ['Darmstadt 98', 17],
+  ],
+}
+
+const standingsLeagues = Object.keys(leagueTables)
+const championsLeagueGroups = {
+  'Group A': [['Bayern Munich', 16], ['Copenhagen', 8], ['Galatasaray', 5], ['Manchester United', 4]],
+  'Group B': [['Arsenal', 13], ['PSV Eindhoven', 9], ['Lens', 8], ['Sevilla', 2]],
+  'Group C': [['Real Madrid', 18], ['Napoli', 10], ['Braga', 4], ['Union Berlin', 2]],
+  'Group D': [['Real Sociedad', 12], ['Inter', 12], ['Benfica', 4], ['Red Bull Salzburg', 4]],
+  'Group E': [['Atlético Madrid', 14], ['Lazio', 10], ['Feyenoord', 6], ['Celtic', 4]],
+  'Group F': [['Borussia Dortmund', 11], ['Paris Saint-Germain', 8], ['AC Milan', 8], ['Newcastle United', 5]],
+  'Group G': [['Manchester City', 18], ['RB Leipzig', 12], ['Young Boys', 4], ['Red Star Belgrade', 1]],
+  'Group H': [['Barcelona', 12], ['Porto', 12], ['Shakhtar Donetsk', 9], ['Royal Antwerp', 3]],
+}
+const adUnitId = 'ca-app-pub-8321681686696587/3731810411'
+const standingsOptions = [...standingsLeagues, 'Champions League']
 
 function TeamBadge({ code, color }) {
   return <span className="team-badge" style={{ '--team-color': color }}>{code}</span>
@@ -77,35 +101,69 @@ function MatchCard({ match, isFavorite, onToggleFavorite }) {
 }
 
 function StandingsTable() {
+  const [selectedLeague, setSelectedLeague] = useState(standingsOptions[0])
+  const rows = leagueTables[selectedLeague]
+  const groupTables = selectedLeague === 'Champions League' ? Object.entries(championsLeagueGroups) : []
+
   return (
     <section className="standings-panel">
       <div className="standings-heading">
         <div>
           <span className="eyebrow">League standings</span>
-          <h2>Premier League</h2>
+          <h2>{selectedLeague}</h2>
         </div>
         <span className="season-badge">2023/24 final</span>
       </div>
-      <p className="table-note">Example historical standings. This table is not live or current-season data.</p>
-      <div className="table-scroll">
-        <table className="standings-table">
-          <thead>
-            <tr><th scope="col">Pos</th><th scope="col" className="club-column">Club</th><th scope="col">P</th><th scope="col">W</th><th scope="col">D</th><th scope="col">L</th><th scope="col">GD</th><th scope="col">Pts</th></tr>
-          </thead>
-          <tbody>
-            {premierLeagueTable.map(([club, played, won, drawn, lost, goalDifference, points], index) => (
-              <tr key={club} className={index < 4 ? 'qualification-row' : ''}>
-                <td>{index + 1}</td>
-                <th scope="row" className="club-column">{club}</th>
-                <td>{played}</td><td>{won}</td><td>{drawn}</td><td>{lost}</td>
-                <td>{goalDifference > 0 ? `+${goalDifference}` : goalDifference}</td>
-                <td className="points-cell">{points}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="standings-legend"><span aria-hidden="true" /> Champions League places</p>
+      <label className="league-select-label" htmlFor="standings-league">Choose league</label>
+      <select id="standings-league" className="league-select" onChange={(event) => setSelectedLeague(event.target.value)} value={selectedLeague}>
+        {standingsOptions.map((league) => <option key={league} value={league}>{league}</option>)}
+      </select>
+      <p className="table-note">
+        {selectedLeague === 'Champions League'
+          ? 'Final group-stage points for the 2023/24 season. This is historical data, not current standings.'
+          : 'Final points table for the 2023/24 season. This is historical data, not current standings.'}
+      </p>
+      {selectedLeague === 'Champions League' ? (
+        <div className="group-tables">
+          {groupTables.map(([group, groupRows]) => (
+            <div className="group-table" key={group}>
+              <h3>{group}</h3>
+              <div className="table-scroll">
+                <table className="standings-table">
+                  <thead><tr><th scope="col">Pos</th><th scope="col" className="club-column">Club</th><th scope="col">Pts</th></tr></thead>
+                  <tbody>
+                    {groupRows.map(([club, points], index) => (
+                      <tr key={club}>
+                        <td>{index + 1}</td>
+                        <th scope="row" className="club-column">{club}</th>
+                        <td className="points-cell">{points}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className="table-scroll">
+            <table className="standings-table">
+              <thead><tr><th scope="col">Pos</th><th scope="col" className="club-column">Club</th><th scope="col">Pts</th></tr></thead>
+              <tbody>
+                {rows.map(([club, points], index) => (
+                  <tr key={club} className={index < 4 ? 'qualification-row' : ''}>
+                    <td>{index + 1}</td>
+                    <th scope="row" className="club-column">{club}</th>
+                    <td className="points-cell">{points}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {selectedLeague !== 'Bundesliga' && <p className="standings-legend"><span aria-hidden="true" /> Champions League qualification places</p>}
+        </>
+      )}
     </section>
   )
 }
@@ -125,6 +183,55 @@ function App() {
   const [activeView, setActiveView] = useState('matches')
   const [activeLeague, setActiveLeague] = useState('All')
   const [favoriteIds, setFavoriteIds] = useState([])
+  const [adError, setAdError] = useState('')
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return undefined
+
+    let active = true
+    let sizeListener
+    let failedListener
+
+    const loadBanner = async () => {
+      let consentInfo = await AdMob.requestConsentInfo()
+      if (consentInfo.isConsentFormAvailable && consentInfo.status === AdmobConsentStatus.REQUIRED) {
+        consentInfo = await AdMob.showConsentForm()
+      }
+      if (!active) return
+      if (!consentInfo.canRequestAds) {
+        setAdError('Ads cannot be requested until the required consent is available.')
+        return
+      }
+
+      await AdMob.initialize({ initializeForTesting: import.meta.env.DEV })
+      sizeListener = await AdMob.addListener(BannerAdPluginEvents.SizeChanged, ({ height }) => {
+        document.documentElement.style.setProperty('--ad-banner-height', `${height}px`)
+      })
+      failedListener = await AdMob.addListener(BannerAdPluginEvents.FailedToLoad, (error) => {
+        console.error('AdMob banner failed to load', error)
+        if (active) setAdError('Banner ad could not be loaded.')
+      })
+      await AdMob.showBanner({
+        adId: adUnitId,
+        adSize: BannerAdSize.ADAPTIVE_BANNER,
+        position: BannerAdPosition.BOTTOM_CENTER,
+        isTesting: import.meta.env.DEV,
+      })
+    }
+
+    loadBanner().catch((error) => {
+      console.error('AdMob setup failed', error)
+      if (active) setAdError('Ads are unavailable right now.')
+    })
+
+    return () => {
+      active = false
+      sizeListener?.remove().catch((error) => console.error('Could not remove AdMob size listener', error))
+      failedListener?.remove().catch((error) => console.error('Could not remove AdMob error listener', error))
+      document.documentElement.style.removeProperty('--ad-banner-height')
+      AdMob.removeBanner().catch((error) => console.error('Could not remove AdMob banner', error))
+    }
+  }, [])
 
   const visibleMatches = useMemo(() => {
     const leagueMatches = activeLeague === 'All' ? matches : matches.filter((match) => match.league === activeLeague)
@@ -201,6 +308,7 @@ function App() {
         <EmptyState title="News feed coming soon" message="A football news feed is not connected yet. Match scores and standings here are sample data." />
       )}
 
+      {adError && <p className="ad-error" role="status">{adError}</p>}
       <p className="data-disclaimer">Scores and fixtures are examples, not live match data.</p>
 
       <nav className="bottom-nav" aria-label="Primary navigation">
